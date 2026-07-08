@@ -3,34 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Indique au navigateur qu'on gère nous-mêmes clair ET sombre : il n'applique
+       PAS son assombrissement automatique (qui rendait le bloc « En résumé »
+       illisible : texte pâle sur fond blanc). -->
+  <meta name="color-scheme" content="light dark">
   <title>Politique de confidentialité — Toméo</title>
   <style>
-    :root { color-scheme: light dark; }
+    /* --- Thème : une seule source de vérité par variables. --- */
+    :root {
+      color-scheme: light dark;
+      --bg: #faf9f7;
+      --fg: #1f2328;
+      --muted: #5b616b;
+      --card-bg: #ffffff;
+      --card-border: #e7e5e1;
+      --link: #2563eb;
+      --code-bg: #eceae6;
+      --code-fg: #1f2328;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181d;
+        --fg: #e8e8ea;
+        --muted: #a2a9b4;
+        --card-bg: #1f232b;
+        --card-border: #333a45;
+        --link: #7bb0ff;
+        --code-bg: #2c313b;
+        --code-fg: #e8e8ea;
+      }
+    }
+
     * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.65; margin: 0; padding: 2.5rem 1.25rem;
-      background: #faf9f7; color: #1f2328;
-    }
-    @media (prefers-color-scheme: dark) {
-      body { background: #16181d; color: #e6e6e6; }
-      a { color: #7bb0ff; }
-      .card { background: #1f232b; border-color: #2c313b; }
-      code { background: #2c313b; }
+      background: var(--bg); color: var(--fg);
     }
     main { max-width: 720px; margin: 0 auto; }
     h1 { font-size: 1.9rem; margin: 0 0 .25rem; }
     h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
-    .sub { color: #6b7280; margin-top: 0; }
+    .sub { color: var(--muted); margin-top: 0; }
     .card {
-      background: #fff; border: 1px solid #e7e5e1; border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
       padding: 1rem 1.25rem; margin: 1.25rem 0;
     }
     ul { padding-left: 1.2rem; }
     li { margin: .35rem 0; }
-    a { color: #2563eb; }
-    code { background: #f0efec; padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
-    footer { margin-top: 2.5rem; font-size: .85rem; color: #6b7280; }
+    a { color: var(--link); }
+    code {
+      background: var(--code-bg); color: var(--code-fg);
+      padding: .1rem .35rem; border-radius: 4px; font-size: .9em;
+    }
+    footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
   </style>
 </head>
 <body>
